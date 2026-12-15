@@ -76,7 +76,7 @@ Agent 收到「我是成员 X，按 AGENTS.md 协作」后，**按顺序执行�
 - `src/router/index.tsx`（负责人 A）
 - `src/layouts/*`（负责人 A）
 - `src/store/AppProviders.tsx`（负责人 A）
-- `src/styles/variables.css`（负责人 A）
+- `src/styles/variables.css`（初始 A / 后续 C 维护）
 - `package.json`（负责人 A）
 - `AGENTS.md`（负责人 A）
 
