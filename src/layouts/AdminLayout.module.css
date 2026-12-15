@@ -1,0 +1,125 @@
+.shell {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.topbar {
+  height: var(--header-height);
+  background: #1d2129;
+  color: #ffffff;
+}
+
+.topbarInner {
+  max-width: var(--container-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4080ff;
+}
+
+.backLink {
+  color: #c9cdd4;
+  font-size: 0.9375rem;
+}
+
+.backLink:hover {
+  color: #ffffff;
+}
+
+.body {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.sidebar {
+  width: var(--admin-sidebar-width);
+  flex: 0 0 var(--admin-sidebar-width);
+  background: #f2f3f5;
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-lg) var(--space-sm);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.navLink,
+.active {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+}
+
+.navLink {
+  color: var(--color-text-secondary);
+}
+
+.navLink:hover {
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.active {
+  color: var(--color-primary);
+  font-weight: 600;
+  background: var(--color-surface);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.content {
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .topbarInner {
+    padding: 0 var(--space-sm);
+  }
+
+  .body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex: none;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-sm);
+  }
+
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .content {
+    padding: var(--space-lg) var(--space-sm);
+  }
+}

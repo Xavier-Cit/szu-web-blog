@@ -1,0 +1,42 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import PublicLayout from '../layouts/PublicLayout'
+import AdminLayout from '../layouts/AdminLayout'
+import NotFoundPage from '../layouts/NotFoundPage'
+import HomePage from '../features/reading/pages/HomePage'
+import ArticleDetailPage from '../features/reading/pages/ArticleDetailPage'
+import LoginPage from '../features/editor/pages/LoginPage'
+import AdminArticlesPage from '../features/editor/pages/AdminArticlesPage'
+import AdminEditorPage from '../features/editor/pages/AdminEditorPage'
+import CategoriesPage from '../features/discovery/pages/CategoriesPage'
+import TagsPage from '../features/discovery/pages/TagsPage'
+import ArchivesPage from '../features/discovery/pages/ArchivesPage'
+import SearchPage from '../features/discovery/pages/SearchPage'
+import AboutPage from '../features/interaction/pages/AboutPage'
+
+export function AppRouter() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<PublicLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="articles/:id" element={<ArticleDetailPage />} />
+          <Route path="categories" element={<CategoriesPage />} />
+          <Route path="tags" element={<TagsPage />} />
+          <Route path="archives" element={<ArchivesPage />} />
+          <Route path="search" element={<SearchPage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="login" element={<LoginPage />} />
+        </Route>
+
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="articles" replace />} />
+          <Route path="articles" element={<AdminArticlesPage />} />
+          <Route path="editor" element={<AdminEditorPage />} />
+          <Route path="editor/:id" element={<AdminEditorPage />} />
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
