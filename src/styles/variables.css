@@ -1,0 +1,35 @@
+/* 初始变量由成员 A 提供，后续由成员 C 统一维护与扩展 */
+:root {
+  /* 颜色 */
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f2f3f5;
+  --color-text: #1d2129;
+  --color-text-secondary: #4e5969;
+  --color-text-muted: #86909c;
+  --color-primary: #165dff;
+  --color-primary-hover: #4080ff;
+  --color-border: #e5e6eb;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* 间距 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  /* 布局 */
+  --container-max-width: 1080px;
+  --header-height: 60px;
+  --admin-sidebar-width: 220px;
+}

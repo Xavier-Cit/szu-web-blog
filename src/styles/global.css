@@ -1,0 +1,99 @@
+@import './variables.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-xs);
+}
+
+/* 占位页复用卡片 */
+.placeholder-card {
+  max-width: 760px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xl);
+}
+
+.placeholder-card__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  background: var(--color-surface-alt);
+  border-radius: 999px;
+  padding: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.placeholder-card__meta {
+  margin-top: var(--space-md);
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: var(--space-sm) var(--space-md);
+  font-size: 0.9375rem;
+}
+
+.placeholder-card__meta dt {
+  color: var(--color-text-muted);
+}
+
+.placeholder-card__meta dd {
+  color: var(--color-text-secondary);
+}
+
+.placeholder-card__extra {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+}
+
+.placeholder-card__extra ul {
+  margin: var(--space-sm) 0;
+  padding-left: 1.25rem;
+}

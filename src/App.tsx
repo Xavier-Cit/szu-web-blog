@@ -1,8 +1,11 @@
+import { AppRouter } from './router'
+import { AppProviders } from './store/AppProviders'
+
 function App() {
   return (
-    <div>
-      <h1>个人博客</h1>
-    </div>
+    <AppProviders>
+      <AppRouter />
+    </AppProviders>
   )
 }
 
