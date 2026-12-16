@@ -32,4 +32,59 @@
   --container-max-width: 1080px;
   --header-height: 60px;
   --admin-sidebar-width: 220px;
+
+  /* ===== 以下为成员 C 补充的设计变量（组件与页面统一取用，禁止在页面里写死色值/字号） ===== */
+
+  /* 语义色 */
+  --color-primary-active: #0e42d2;
+  --color-primary-soft: rgba(22, 93, 255, 0.08);
+  --color-success: #00b42a;
+  --color-success-soft: rgba(0, 180, 42, 0.1);
+  --color-warning: #ff7d00;
+  --color-warning-soft: rgba(255, 125, 0, 0.1);
+  --color-danger: #f53f3f;
+  --color-danger-soft: rgba(245, 63, 63, 0.1);
+  --color-text-inverse: #ffffff;
+  --color-surface-hover: #f7f8fa;
+  --color-border-strong: #c9cdd4;
+  --color-overlay: rgba(29, 33, 41, 0.45);
+  --color-focus-ring: rgba(22, 93, 255, 0.28);
+
+  /* 字号与行高：以 16px 为基准的 rem 阶 */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --line-height-tight: 1.35;
+  --line-height-base: 1.6;
+  --line-height-loose: 1.8;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* 层级：只在需要覆盖布局时使用，避免出现 z-index: 9999 */
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-modal-mask: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+
+  /* 动效 */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* 交互尺寸与焦点样式 */
+  --control-height-sm: 28px;
+  --control-height-md: 36px;
+  --control-height-lg: 44px;
+  --radius-full: 999px;
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+
+  /* 断点约定（CSS 变量无法用于媒体查询，此处仅作文档，实现时直接写数值）：
+     sm 480px / md 768px / lg 1024px；容器宽度沿用 --container-max-width */
 }
