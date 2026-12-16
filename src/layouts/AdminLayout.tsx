@@ -4,6 +4,7 @@ import styles from './AdminLayout.module.css'
 const sideLinks = [
   { to: '/admin/articles', label: '文章管理' },
   { to: '/admin/editor', label: '写新文章' },
+  { to: '/admin/taxonomy', label: '分类与标签' },
   { to: '/login', label: '登录页' },
 ]
 
