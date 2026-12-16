@@ -1,0 +1,9 @@
+dist
+node_modules
+coverage
+package-lock.json
+*.tsbuildinfo
+
+# 文档由各负责人在 PR 中手工维护，避免格式化产生无关 diff
+*.md
+docs/
