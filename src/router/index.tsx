@@ -11,6 +11,7 @@ import CategoriesPage from '../features/discovery/pages/CategoriesPage'
 import TagsPage from '../features/discovery/pages/TagsPage'
 import ArchivesPage from '../features/discovery/pages/ArchivesPage'
 import SearchPage from '../features/discovery/pages/SearchPage'
+import AdminTaxonomyPage from '../features/discovery/pages/AdminTaxonomyPage'
 import AboutPage from '../features/interaction/pages/AboutPage'
 
 export function AppRouter() {
@@ -33,6 +34,7 @@ export function AppRouter() {
           <Route path="articles" element={<AdminArticlesPage />} />
           <Route path="editor" element={<AdminEditorPage />} />
           <Route path="editor/:id" element={<AdminEditorPage />} />
+          <Route path="taxonomy" element={<AdminTaxonomyPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
