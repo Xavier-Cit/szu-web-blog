@@ -7,6 +7,7 @@ import ArticleDetailPage from '../features/reading/pages/ArticleDetailPage'
 import LoginPage from '../features/editor/pages/LoginPage'
 import AdminArticlesPage from '../features/editor/pages/AdminArticlesPage'
 import AdminEditorPage from '../features/editor/pages/AdminEditorPage'
+import RequireAuthor from '../features/editor/components/RequireAuthor'
 import CategoriesPage from '../features/discovery/pages/CategoriesPage'
 import TagsPage from '../features/discovery/pages/TagsPage'
 import ArchivesPage from '../features/discovery/pages/ArchivesPage'
@@ -29,11 +30,18 @@ export function AppRouter() {
           <Route path="login" element={<LoginPage />} />
         </Route>
 
-        <Route path="/admin" element={<AdminLayout />}>
+        <Route
+          path="/admin"
+          element={
+            <RequireAuthor>
+              <AdminLayout />
+            </RequireAuthor>
+          }
+        >
           <Route index element={<Navigate to="articles" replace />} />
           <Route path="articles" element={<AdminArticlesPage />} />
-          <Route path="editor" element={<AdminEditorPage />} />
-          <Route path="editor/:id" element={<AdminEditorPage />} />
+          {/* 可选参数合并为一条路由：新建文章自动保存后从 /admin/editor 变为 /admin/editor/:id 时组件不卸载，表单不丢失 */}
+          <Route path="editor/:id?" element={<AdminEditorPage />} />
           <Route path="taxonomy" element={<AdminTaxonomyPage />} />
         </Route>
 

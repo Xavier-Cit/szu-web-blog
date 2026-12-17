@@ -16,7 +16,7 @@
 | `main` | A 维护 | 受保护，只接收 PR 合并 |
 | `feature/project-setup` | A | 基础工程、契约、路由与布局骨架（第一阶段已完成） |
 | `feature/article-reading` | A | 前台阅读：首页、文章详情 |
-| `feature/article-editor` | B | 登录、编辑器、草稿与发布管理、数据结构设计、API 接口文档、Mock API 与请求层（待开发） |
+| `feature/article-editor` | B | 登录、编辑器、草稿与发布管理、数据结构设计、API 接口文档、Mock API 与请求层（已完成，待合入） |
 | `feature/discovery` | C | 分类、标签、归档、搜索、后台分类标签管理、公共组件、样式变量与 ESLint/Prettier（已合入） |
 | `feature/interaction` | D | 个人主页、评论、回复、点赞、收藏、测试框架、自动化测试示范与部署（待开发） |
 
