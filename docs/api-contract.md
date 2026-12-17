@@ -176,43 +176,86 @@ interface AsyncState<T> {
 
 ---
 
-## 7. 建议的 `services/` 函数契约清单（由 B 实现，**尚未写入仓库**）
+## 7. `services/` 函数契约清单（B 已实现，见 `feature/article-editor`）
 
-> 以下为**建议命名与签名**，不是现有代码。B 在 `feature/article-editor` 上负责具体实现，
-> 数据源为 `src/mocks/` + `localStorage` 持久化；统一返回 `ApiResponse<T>` / `PaginatedResult<T>`。
-> 入参中的「payload」为对象字面量，字段以上面各接口为准，不新增导出类型。
+> 已落地于 `src/services/`（统一出口 `src/services/index.ts`），数据源为 `src/mocks/` + `localStorage` 持久化，
+> 实现说明见 `src/services/README.md` 与 `src/mocks/README.md`。
+> 函数签名与下方一致：成功返回 `ApiResponse<T>`（调用方取 `response.data`）；
+> 失败统一抛出 `ApiError { code, message, status }`，`message` 可直接展示。
 
 **文章 CRUD / 发布**
 
 - `getArticleList(params?: { page?: number; pageSize?: number; status?: ArticleStatus; categoryId?: string; tagId?: string; keyword?: string }): Promise<ApiResponse<PaginatedResult<ArticleSummary>>>`
-  —— 前台调用只取 `status: 'published'`；后台可按 `status` 过滤草稿。
-- `getArticleById(id: string): Promise<ApiResponse<Article>>`
+  —— 默认只返回 `published`；`status: 'draft'` 需 `author` 身份；按 `publishedAt ?? createdAt` 倒序。
+- `getArticleById(id: string): Promise<ApiResponse<Article>>` —— 草稿仅作者可读，否则 `40300`。
 - `createArticle(payload: Omit<Article, 'id' | 'createdAt' | 'updatedAt' | 'publishedAt' | 'viewCount' | 'likeCount' | 'favoriteCount' | 'commentCount'>): Promise<ApiResponse<Article>>`
-- `updateArticle(id: string, payload: Partial<Article>): Promise<ApiResponse<Article>>`
-- `deleteArticle(id: string): Promise<ApiResponse<null>>`
+- `updateArticle(id: string, payload: Partial<Omit<Article, 'id' | 'createdAt' | 'authorId' | 'viewCount' | 'likeCount' | 'favoriteCount' | 'commentCount'>>): Promise<ApiResponse<Article>>`
+- `deleteArticle(id: string): Promise<ApiResponse<null>>` —— 同时清理该文章的评论、点赞、收藏记录。
 - `publishArticle(id: string): Promise<ApiResponse<Article>>` —— 置 `status: 'published'` 并写 `publishedAt`。
 - `unpublishArticle(id: string): Promise<ApiResponse<Article>>` —— 撤回为草稿。
+- `toggleLike(articleId: string): Promise<ApiResponse<Article>>` —— 幂等切换，维护 `likeCount`。
+- `toggleFavorite(articleId: string): Promise<ApiResponse<Article>>` —— 幂等切换，维护 `favoriteCount`。
 
 **分类 / 标签 CRUD**
 
-- `listCategories(): Promise<ApiResponse<Category[]>>`
-- `listTags(): Promise<ApiResponse<Tag[]>>`
-- `createCategory(payload) / updateCategory(id, payload) / deleteCategory(id)`
-- `createTag(payload) / updateTag(id, payload) / deleteTag(id)`
-- `getArticlesByCategory(categoryId: string): Promise<ApiResponse<ArticleSummary[]>>`
-- `getArticlesByTag(tagId: string): Promise<ApiResponse<ArticleSummary[]>>`
+- `listCategories(): Promise<ApiResponse<Category[]>>` / `listTags(): Promise<ApiResponse<Tag[]>>`
+- `createCategory(payload: { name: string; slug: string; description?: string }): Promise<ApiResponse<Category>>`
+- `updateCategory(id: string, payload: Partial<{ name: string; slug: string; description: string }>): Promise<ApiResponse<Category>>`
+- `deleteCategory(id: string): Promise<ApiResponse<null>>` —— 分类下仍有文章时返回 `40900`。
+- `createTag(payload: { name: string; slug: string }): Promise<ApiResponse<Tag>>`
+- `updateTag(id: string, payload: Partial<{ name: string; slug: string }>): Promise<ApiResponse<Tag>>`
+- `deleteTag(id: string): Promise<ApiResponse<null>>` —— 标签仍被文章使用时返回 `40900`。
+- `getArticlesByCategory(categoryId: string): Promise<ApiResponse<ArticleSummary[]>>` / `getArticlesByTag(tagId: string): Promise<ApiResponse<ArticleSummary[]>>`
+  —— 内部等价于 `getArticleList({ categoryId / tagId, status: 'published', page: 1, pageSize: 100 }).data.items`。
 
-**评论 / 点赞 / 收藏**
+**评论**
 
 - `listComments(articleId: string): Promise<ApiResponse<Comment[]>>` —— 返回顶层评论，子评论放在 `replies`。
 - `createComment(payload: { articleId: string; parentId: string | null; authorName: string; content: string }): Promise<ApiResponse<Comment>>`
-- `toggleLike(articleId: string): Promise<ApiResponse<Article>>` —— 维护 `likeCount`。
-- `toggleFavorite(articleId: string): Promise<ApiResponse<Article>>` —— 维护 `favoriteCount`。
+  —— 写入后重算 `article.commentCount`。
 
 **登录鉴权**
 
-- `login(payload: { username: string; password: string }): Promise<ApiResponse<User>>`
+- `login(payload: { username: string; password: string }): Promise<ApiResponse<User>>` —— 成功后写入令牌（`szu-web-blog:token:v1`）。
 - `logout(): Promise<ApiResponse<null>>`
-- `getCurrentUser(): Promise<ApiResponse<User | null>>`
+- `getCurrentUser(): Promise<ApiResponse<User | null>>` —— 未登录返回 `data: null`，不抛错。
+
+**Mock 路由表（路径均相对于 `VITE_API_BASE`，默认 `/api`）**
+
+| 方法 | 路径 | 鉴权 | 对应函数 |
+| --- | --- | --- | --- |
+| GET | `/articles` | 公开（`status=draft` 需 author） | `getArticleList` |
+| GET | `/articles/:id` | 草稿需 author | `getArticleById` |
+| POST | `/articles` | author | `createArticle` |
+| PUT | `/articles/:id` | author | `updateArticle` |
+| DELETE | `/articles/:id` | author | `deleteArticle` |
+| POST | `/articles/:id/publish` | author | `publishArticle` |
+| POST | `/articles/:id/unpublish` | author | `unpublishArticle` |
+| POST | `/articles/:id/like` | 公开 | `toggleLike` |
+| POST | `/articles/:id/favorite` | 公开 | `toggleFavorite` |
+| GET / POST | `/categories` | 读公开 / 写 author | `listCategories` / `createCategory` |
+| PUT / DELETE | `/categories/:id` | author | `updateCategory` / `deleteCategory` |
+| GET / POST | `/tags` | 读公开 / 写 author | `listTags` / `createTag` |
+| PUT / DELETE | `/tags/:id` | author | `updateTag` / `deleteTag` |
+| GET | `/comments?articleId=` | 公开 | `listComments` |
+| POST | `/comments` | 公开（需 `authorName`） | `createComment` |
+| POST | `/auth/login` | 公开 | `login` |
+| POST | `/auth/logout` | 已登录 | `logout` |
+| GET | `/auth/me` | 公开（未登录 `data: null`） | `getCurrentUser` |
+
+**统一错误码（`ApiError.code`）**
+
+| code | 含义 | 典型场景 |
+| --- | --- | --- |
+| `0` | 成功 | —— |
+| `40000` | 参数错误 | 缺少必填字段、回复的评论不存在、分页参数非法 |
+| `40100` | 未登录 / 凭证无效 | 未携带或携带失效令牌访问需登录接口 |
+| `40300` | 无权限 | `guest` 访问后台接口、读取他人草稿 |
+| `40400` | 资源不存在 | 文章 / 分类 / 标签 / 评论不存在 |
+| `40900` | 冲突 | slug 重复、分类有文章、标签被使用 |
+| `42200` | 校验失败 | 标题超长、摘要超长、正文为空 |
+| `50000` | 服务异常 | Mock 未捕获异常、真实请求超时 / 网络异常 |
 
 > 说明：评论树由 D 消费、发现数据由 C 消费，但**请求层实现与 mock 持久化统一由 B 提供**，避免多处重复造轮子。消费方只依赖本文件的函数契约与 `src/types` 的类型。
+> 当前 C 的 `DiscoveryProvider` 已通过 `src/features/discovery/data/servicesDiscoverySource.ts` 接入本服务层；
+> D 的互动模块可直接复用 `listComments` / `createComment` / `toggleLike` / `toggleFavorite`。
