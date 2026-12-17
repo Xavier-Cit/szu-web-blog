@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, type ReactNode } from 'react'
 import type { ArticleSummary, Category, Tag } from '../../../types'
 import type { CategoryInput, TagInput } from '../data/discoverySource'
-import { localDiscoverySource } from '../data/localDiscoverySource'
+import { servicesDiscoverySource } from '../data/servicesDiscoverySource'
 import { DiscoveryContext, type DiscoveryContextValue } from './discoveryContext'
 import { useAsyncResource } from './useAsyncResource'
 
 /**
- * 数据源注入点：B 的 `src/services/` 就绪后，把这里换成基于 services 的实现即可，
- * 页面与其余 Provider 代码无需改动。
+ * 数据源注入点：已切换为基于 B 的 `src/services/` 的实现（Mock + localStorage）。
+ * 页面与其余 Provider 代码无需改动；后续接真实后端时只改 services 内部即可。
  */
-const source = localDiscoverySource
+const source = servicesDiscoverySource
 
 export default function DiscoveryProvider({ children }: { children: ReactNode }) {
   const loadCategories = useCallback(() => source.listCategories(), [])
