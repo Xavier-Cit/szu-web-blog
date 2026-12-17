@@ -94,7 +94,7 @@ interface Tag {
 
 - `slug` 为 URL 友好标识；`articleCount` 为派生统计字段，由 B 的数据层维护。
 - `Category` 与 `Tag` 都通过 `id` 与 `Article.categoryId` / `Article.tagIds` 关联。
-- 发现模块（C）的 `/categories`、`/tags` 页展示这两类数据，编辑模块（B）负责其 CRUD。
+- C 负责 `/categories`、`/tags` 的展示和 `/admin/taxonomy` 的分类、标签管理，管理页通过 `DiscoverySource` 读写。B 后续负责对应的 API 契约、Mock API 和请求层，并与 C 对齐接入方式。
 
 ---
 

@@ -12,7 +12,7 @@
 
 ### 3.1 模块分工
 
-[README](README.md#团队分工) 列出各成员的主要工作。`src/features/` 下的 `reading`、`editor`、`discovery`、`interaction` 分别对应 A、B、C、D。B 维护 `src/services/` 和 `src/mocks/`，C 维护 `src/components/`。每个人都可以在 `tests/` 补充自己模块的测试。
+[README](README.md#团队分工) 列出各成员的主要工作。`src/features/` 下的 `reading`、`editor`、`discovery`、`interaction` 分别对应 A、B、C、D。B 负责共享数据结构、API 接口文档、请求层和 Mock API。C 维护公共组件、样式变量和 ESLint/Prettier 配置。D 负责测试框架、自动化测试示范和部署。每个人都可以在 `tests/` 补充自己模块的测试。
 
 ### 3.2 共享文件
 
