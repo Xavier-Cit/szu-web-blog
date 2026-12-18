@@ -40,7 +40,7 @@ type ArticleSummary = Omit<Article, 'content'>
 - `status` 语义：
   - `published`：已发布，**前台只展示这种状态**的文章。
   - `draft`：草稿，仅后台可见、可编辑。
-  - **草稿链接的访客访问策略（直接访问 `/articles/:id` 时草稿该如何处理）由 A 在 `feature/article-reading` 阶段确定并记录理由**，本阶段不预设结论，任何人不许虚构。
+  - 前台详情页只展示已发布文章。未登录、无权限读取草稿、文章不存在或已撤回时统一提示“文章不存在或已下架”，避免从页面提示推断草稿是否存在。作者通过后台编辑器查看草稿。
 - 计数类字段（`viewCount` / `likeCount` / `favoriteCount` / `commentCount`）为快照数字，由互动模块（D）负责维护。
 - `authorId`、`categoryId`、`tagIds` 为关联 ID，分别指向 `User.id`、`Category.id`、`Tag.id`。
 
