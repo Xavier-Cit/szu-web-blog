@@ -1,3 +1,4 @@
+import { useAuth } from '../store/useAuth'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import styles from './PublicLayout.module.css'
 
@@ -11,11 +12,14 @@ const navLinks = [
 ]
 
 export default function PublicLayout() {
+  const { user, logout, initializing } = useAuth()
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link to="/" className={styles.brand}>我的博客</Link>
+          <Link to="/" className={styles.brand}>
+            我的博客
+          </Link>
           <nav className={styles.nav} aria-label="主导航">
             {navLinks.map(({ to, label, end }) => (
               <NavLink
@@ -29,8 +33,22 @@ export default function PublicLayout() {
             ))}
           </nav>
           <nav className={styles.nav} aria-label="快捷入口">
-            <Link to="/admin/articles" className={styles.navLink}>写作后台</Link>
-            <Link to="/login" className={styles.navLink}>登录</Link>
+            <Link to="/admin/articles" className={styles.navLink}>
+              写作后台
+            </Link>
+            {!initializing &&
+              (user ? (
+                <>
+                  <span>{user.username}</span>
+                  <button className={styles.logout} onClick={() => void logout()}>
+                    退出登录
+                  </button>
+                </>
+              ) : (
+                <Link to="/login" className={styles.navLink}>
+                  登录
+                </Link>
+              ))}
           </nav>
         </div>
       </header>
@@ -42,7 +60,7 @@ export default function PublicLayout() {
       </main>
 
       <footer className={styles.footer}>
-        <p>© 深圳大学《Web 编程》期末大作业 · 个人博客基础工程（占位展示，非真实站点）</p>
+        <p>© 深圳大学《Web 编程》期末大作业 · 个人博客</p>
       </footer>
     </div>
   )

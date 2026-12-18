@@ -93,3 +93,10 @@
     padding: var(--space-lg) var(--space-sm);
   }
 }
+.logout {
+  color: var(--color-danger);
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}

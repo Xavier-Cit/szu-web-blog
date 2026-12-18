@@ -2,7 +2,7 @@
 
 这是深圳大学《Web 编程》课程的期末项目。我们四人使用 React 19、TypeScript 和 Vite 6 开发一个个人博客。
 
-A 已搭好前后台布局和路由。C 的分类、标签、归档、搜索及后台分类标签管理已合入 `main`。B 的创作后台（登录、编辑器、草稿与发布管理）、Mock API 与请求层已完成，位于 `feature/article-editor` 分支待合入。D 的用户互动尚未开工。后续将用模拟数据和 `localStorage` 保存文章与互动记录，无需单独启动后端。
+A 已完成前后台布局、路由、首页分页列表、Markdown 阅读页和目录。B 的创作后台、Mock API 和请求层，以及 C 的分类、标签、归档、搜索和后台分类标签管理均已合入 `main`。项目默认使用模拟数据和 `localStorage`，无需单独启动后端。
 
 登录演示账号：`author / 123456`（作者，可进后台）、`guest / 123456`（访客）。详见 [`src/features/editor/README.md`](src/features/editor/README.md)。
 
