@@ -12,7 +12,7 @@
 - `http.ts`：`defineRoutes`、`MockError`、`ok`、`requireAuth` / `requireAuthor`、`parsePaging`、
   错误码常量（`40000` 参数错误、`40100` 未登录、`40300` 无权限、`40400` 不存在、`40900` 冲突、`42200` 校验失败、`50000` 服务异常）。
 - `schema.ts` / `db.ts` / `seed.ts`：数据结构、读写与初始数据。
-- `handlers/`：按领域拆分 `auth.ts`、`articles.ts`、`taxonomy.ts`、`comments.ts`。
+- `handlers/`：按领域拆分 `auth.ts`、`articles.ts`、`taxonomy.ts`、`comments.ts`、`favorites.ts`。
 - `helpers.ts`：`toPublicUser` 等公共转换。
 
 ## 2. 数据与持久化
@@ -39,7 +39,7 @@
 - 删除文章同时清理其评论、点赞、收藏记录。
 - 分类/标签的 `slug` 仅允许 `/^[a-z0-9-]+$/` 且唯一；分类下有文章、标签被文章使用、或 slug 被占用时返回 `40900` 并给出中文提示。
 - 评论：`authorName` ≤ 30 字、`content` ≤ 500 字；只能评论已发布文章；回复目标不存在返回 `40000`；写入后重算 `article.commentCount`。
-- 点赞 / 收藏为幂等切换，维护 `likeCount` / `favoriteCount`。
+- 点赞按浏览器切换。收藏按登录账号保存，通过 PUT / DELETE 设置目标状态，只允许操作已发布文章。旧版浏览器收藏没有账号归属，升级后保留文章、登录会话及其他互动，收藏按账号重新记录。
 - 鉴权：`POST /auth/login` 成功后写入 `db.sessions[token]` 并保存到 localStorage；`GET /auth/me` 未登录返回 `data: null`（不抛错）。
 
 ## 4. 约定

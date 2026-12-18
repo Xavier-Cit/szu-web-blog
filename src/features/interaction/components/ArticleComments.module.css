@@ -1,0 +1,121 @@
+.section {
+  border-top: 1px solid var(--color-border);
+  margin-block: var(--space-lg);
+  padding-top: var(--space-lg);
+}
+
+.section h2 {
+  font-size: var(--font-size-xl);
+}
+
+.thread {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.entry {
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.entry .entry:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.entry > .thread {
+  margin: var(--space-sm) 0 0 var(--space-md);
+  padding-left: var(--space-sm);
+  border-left: 2px solid var(--color-border);
+}
+
+.entry .entry > .thread {
+  margin-left: 0;
+}
+
+.metadata,
+.target {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.metadata time {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.content {
+  margin-block: var(--space-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.textButton {
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.form h3 {
+  font-size: var(--font-size-lg);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.submit {
+  justify-self: start;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font: inherit;
+  cursor: pointer;
+}
+
+.textButton:disabled,
+.submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.field :focus-visible,
+.submit:focus-visible,
+.textButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.error {
+  color: var(--color-danger);
+}

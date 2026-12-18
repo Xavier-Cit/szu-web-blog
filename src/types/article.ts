@@ -20,3 +20,15 @@ export interface Article {
 }
 
 export type ArticleSummary = Omit<Article, 'content'>
+
+export type FavoriteArticle = Pick<Article, 'id' | 'title'>
+
+export interface FavoriteState {
+  favorited: boolean
+  favoriteCount: number
+}
+
+export interface LikeState {
+  liked: boolean
+  likeCount: number
+}

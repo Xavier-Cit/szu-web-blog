@@ -1,5 +1,8 @@
-import { useAuth } from '../store/useAuth'
+import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { useToast } from '../components/useToast'
+import { getErrorMessage } from '../services'
+import { useAuth } from '../store/useAuth'
 import styles from './PublicLayout.module.css'
 
 const navLinks = [
@@ -12,7 +15,22 @@ const navLinks = [
 ]
 
 export default function PublicLayout() {
-  const { user, logout, initializing } = useAuth()
+  const { user, initializing, isAuthor, logout } = useAuth()
+  const { showToast } = useToast()
+  const [signingOut, setSigningOut] = useState(false)
+
+  async function handleLogout() {
+    setSigningOut(true)
+    try {
+      await logout()
+      showToast('已退出登录', { variant: 'success' })
+    } catch (error) {
+      showToast(getErrorMessage(error, '退出登录失败'), { variant: 'error' })
+    } finally {
+      setSigningOut(false)
+    }
+  }
+
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
@@ -33,22 +51,39 @@ export default function PublicLayout() {
             ))}
           </nav>
           <nav className={styles.nav} aria-label="快捷入口">
-            <Link to="/admin/articles" className={styles.navLink}>
-              写作后台
-            </Link>
-            {!initializing &&
-              (user ? (
-                <>
-                  <span>{user.username}</span>
-                  <button className={styles.logout} onClick={() => void logout()}>
-                    退出登录
-                  </button>
-                </>
-              ) : (
+            {user && (
+              <NavLink
+                to="/favorites"
+                className={({ isActive }) => (isActive ? styles.active : styles.navLink)}
+              >
+                我的收藏
+              </NavLink>
+            )}
+            {isAuthor && (
+              <Link to="/admin/articles" className={styles.navLink}>
+                写作后台
+              </Link>
+            )}
+            {user ? (
+              <div className={styles.account}>
+                <span className={styles.username}>{user.username}</span>
+                <span className={styles.accountDivider} aria-hidden="true" />
+                <button
+                  type="button"
+                  className={styles.logout}
+                  disabled={signingOut}
+                  onClick={handleLogout}
+                >
+                  {signingOut ? '正在退出…' : '退出登录'}
+                </button>
+              </div>
+            ) : (
+              !initializing && (
                 <Link to="/login" className={styles.navLink}>
                   登录
                 </Link>
-              ))}
+              )
+            )}
           </nav>
         </div>
       </header>

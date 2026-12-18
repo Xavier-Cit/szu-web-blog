@@ -4,8 +4,15 @@ import { authRoutes } from './handlers/auth'
 import { articleRoutes } from './handlers/articles'
 import { taxonomyRoutes } from './handlers/taxonomy'
 import { commentRoutes } from './handlers/comments'
+import { favoriteRoutes } from './handlers/favorites'
 
-const routes: MockRoute[] = [...authRoutes, ...articleRoutes, ...taxonomyRoutes, ...commentRoutes]
+const routes: MockRoute[] = [
+  ...authRoutes,
+  ...articleRoutes,
+  ...taxonomyRoutes,
+  ...commentRoutes,
+  ...favoriteRoutes,
+]
 
 const API_BASE = (import.meta.env.VITE_API_BASE || '/api').replace(/\/+$/, '')
 const FIXED_DELAY: string | undefined = import.meta.env.VITE_MOCK_DELAY

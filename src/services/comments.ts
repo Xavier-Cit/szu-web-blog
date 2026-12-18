@@ -1,4 +1,4 @@
-import type { ApiResponse, Article, Comment } from '../types'
+import type { ApiResponse, Article, Comment, LikeState } from '../types'
 import { ok, request } from './http'
 
 export interface CreateCommentPayload {
@@ -26,8 +26,7 @@ export async function toggleLike(articleId: string): Promise<ApiResponse<Article
   return ok(data)
 }
 
-/** 收藏 / 取消收藏：返回更新后的文章（favoriteCount 已同步） */
-export async function toggleFavorite(articleId: string): Promise<ApiResponse<Article>> {
-  const data = await request<Article>('POST', `/articles/${encodeURIComponent(articleId)}/favorite`)
-  return ok(data)
+/** 当前浏览器对该文章的点赞状态 */
+export async function getLikeState(articleId: string): Promise<ApiResponse<LikeState>> {
+  return ok(await request<LikeState>('GET', `/articles/${encodeURIComponent(articleId)}/like`))
 }

@@ -25,7 +25,7 @@ Mock 内置两个账号（见 `src/mocks/seed.ts`）：
 | `author` | `123456` | `author` | `/admin/articles` |
 | `guest` | `123456` | `guest` | `/`（访问后台会被守卫拦回登录页） |
 
-登录页提供「填入演示账号」按钮，无需手输。
+Mock 模式的登录页提供「填入演示账号」按钮，无需手输。
 
 ## 3. 编辑器能力
 
@@ -49,7 +49,7 @@ Mock 内置两个账号（见 `src/mocks/seed.ts`）：
   页面从 `response.data` 取值；失败抛 `ApiError`（含 `code` / `message` / `status`），页面用 `getErrorMessage(err, fallback)` 取文案。
 - Mock 数据持久化在 `localStorage` 的 `szu-web-blog:mock-db:v1`，登录令牌在 `szu-web-blog:token:v1`。
 - 重置演示数据：在浏览器控制台执行 `window.__resetMockDb()` 后刷新。
-- 关闭 Mock 接真实后端：`.env.local` 中设置 `VITE_USE_MOCK=false` 与 `VITE_API_BASE_URL`。
+- 关闭 Mock 接真实后端：`.env.local` 中设置 `VITE_USE_MOCK=false` 与 `VITE_API_BASE`，通过同源 API 使用真实会话 Cookie。
 - Mock 内置 11 篇文章（9 篇已发布 `article-001..009`，2 篇草稿 `article-010/011`）、4 个分类、6 个标签，
   评论数量与 `commentCount` 一致。
 

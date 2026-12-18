@@ -193,8 +193,16 @@ interface AsyncState<T> {
 - `deleteArticle(id: string): Promise<ApiResponse<null>>` —— 同时清理该文章的评论、点赞、收藏记录。
 - `publishArticle(id: string): Promise<ApiResponse<Article>>` —— 置 `status: 'published'` 并写 `publishedAt`。
 - `unpublishArticle(id: string): Promise<ApiResponse<Article>>` —— 撤回为草稿。
-- `toggleLike(articleId: string): Promise<ApiResponse<Article>>` —— 幂等切换，维护 `likeCount`。
-- `toggleFavorite(articleId: string): Promise<ApiResponse<Article>>` —— 幂等切换，维护 `favoriteCount`。
+- `toggleLike(articleId: string): Promise<ApiResponse<Article>>` —— 切换当前浏览器的点赞状态，维护 `likeCount`。
+- `getLikeState(articleId: string): Promise<ApiResponse<LikeState>>` —— 读取 `{ liked, likeCount }`，用于首次加载、刷新与切换请求失败后恢复状态。点赞读写只接受已发布文章，文章不存在或未发布返回 `40400`。
+
+**收藏**
+
+- `listFavorites(): Promise<ApiResponse<FavoriteArticle[]>>` —— 按收藏时间从新到旧，列出当前会话账号收藏的已发布文章。每条为 `{ id: string; title: string }`，无收藏时返回空数组，未登录返回 `40100`。
+- `getFavoriteState(articleId: string): Promise<ApiResponse<FavoriteState>>` —— 读取当前账号的收藏状态。
+- `setFavorite(articleId: string, favorited: boolean): Promise<ApiResponse<FavoriteState>>` —— `true` 收藏、`false` 取消，重复提交同一状态只产生一条记录或保持未收藏。
+- `FavoriteState` 为 `{ favorited: boolean; favoriteCount: number }`。账号由会话确定，`favoriteCount` 为该文章的收藏总数。仅已登录用户可访问已发布文章的收藏接口，未登录返回 `40100`，草稿或不存在的文章返回 `40400`。
+- Mock 在同一浏览器内按账号保存收藏。真实收藏路由和 SQLite 迁移位于 `server/favorites/`，接入 B 的真实会话与共享文章数据库后支持跨设备。
 
 **分类 / 标签 CRUD**
 
@@ -210,13 +218,13 @@ interface AsyncState<T> {
 
 **评论**
 
-- `listComments(articleId: string): Promise<ApiResponse<Comment[]>>` —— 返回顶层评论，子评论放在 `replies`。
+- `listComments(articleId: string): Promise<ApiResponse<Comment[]>>` —— 读取已发布文章的顶层评论，子评论放在 `replies`。
 - `createComment(payload: { articleId: string; parentId: string | null; authorName: string; content: string }): Promise<ApiResponse<Comment>>`
   —— 写入后重算 `article.commentCount`。
 
 **登录鉴权**
 
-- `login(payload: { username: string; password: string }): Promise<ApiResponse<User>>` —— 成功后写入令牌（`szu-web-blog:token:v1`）。
+- `login(payload: { username: string; password: string }): Promise<ApiResponse<User>>` —— Mock 写入本地演示令牌（`szu-web-blog:token:v1`），真实 API 通过同源 Cookie 管理会话。
 - `logout(): Promise<ApiResponse<null>>`
 - `getCurrentUser(): Promise<ApiResponse<User | null>>` —— 未登录返回 `data: null`，不抛错。
 
@@ -231,13 +239,16 @@ interface AsyncState<T> {
 | DELETE | `/articles/:id` | author | `deleteArticle` |
 | POST | `/articles/:id/publish` | author | `publishArticle` |
 | POST | `/articles/:id/unpublish` | author | `unpublishArticle` |
-| POST | `/articles/:id/like` | 公开 | `toggleLike` |
-| POST | `/articles/:id/favorite` | 公开 | `toggleFavorite` |
+| GET | `/articles/:id/like` | 公开，文章已发布 | `getLikeState` |
+| POST | `/articles/:id/like` | 公开，文章已发布 | `toggleLike` |
+| GET | `/articles/:id/favorite` | 已登录，文章已发布 | `getFavoriteState` |
+| PUT / DELETE | `/articles/:id/favorite` | 已登录，文章已发布 | `setFavorite` |
+| GET | `/favorites` | 已登录 | `listFavorites` |
 | GET / POST | `/categories` | 读公开 / 写 author | `listCategories` / `createCategory` |
 | PUT / DELETE | `/categories/:id` | author | `updateCategory` / `deleteCategory` |
 | GET / POST | `/tags` | 读公开 / 写 author | `listTags` / `createTag` |
 | PUT / DELETE | `/tags/:id` | author | `updateTag` / `deleteTag` |
-| GET | `/comments?articleId=` | 公开 | `listComments` |
+| GET | `/comments?articleId=` | 公开，文章已发布 | `listComments` |
 | POST | `/comments` | 公开（需 `authorName`） | `createComment` |
 | POST | `/auth/login` | 公开 | `login` |
 | POST | `/auth/logout` | 已登录 | `logout` |
@@ -258,4 +269,4 @@ interface AsyncState<T> {
 
 > 说明：评论树由 D 消费、发现数据由 C 消费，但**请求层实现与 mock 持久化统一由 B 提供**，避免多处重复造轮子。消费方只依赖本文件的函数契约与 `src/types` 的类型。
 > 当前 C 的 `DiscoveryProvider` 已通过 `src/features/discovery/data/servicesDiscoverySource.ts` 接入本服务层；
-> D 的互动模块可直接复用 `listComments` / `createComment` / `toggleLike` / `toggleFavorite`。
+> D 的互动模块可直接复用 `listComments` / `createComment` / `getLikeState` / `toggleLike` / `getFavoriteState` / `setFavorite`。

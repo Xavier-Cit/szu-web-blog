@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Empty from '../../../components/Empty'
 import ErrorState from '../../../components/ErrorState'
 import Modal from '../../../components/Modal'
@@ -40,10 +40,9 @@ function parsePage(raw: string | null): number {
 }
 
 export default function AdminArticlesPage() {
-  const { user, logout } = useAuth()
+  const { user } = useAuth()
   const { showToast } = useToast()
   const { reloadAll } = useDiscovery()
-  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const tab = parseTab(searchParams.get('tab'))
@@ -207,16 +206,6 @@ export default function AdminArticlesPage() {
     }
   }
 
-  const handleLogout = async () => {
-    try {
-      await logout()
-      showToast('已退出登录', { variant: 'success' })
-      navigate('/login', { replace: true })
-    } catch (err) {
-      showToast(getErrorMessage(err, '退出登录失败'), { variant: 'error' })
-    }
-  }
-
   const loadingFirstScreen = status === 'loading' && articles.length === 0
 
   return (
@@ -229,9 +218,6 @@ export default function AdminArticlesPage() {
         </div>
         <div className={styles.headerActions}>
           <span className={styles.userChip}>作者：{user?.displayName ?? '—'}</span>
-          <button type="button" className={styles.ghostButton} onClick={handleLogout}>
-            退出登录
-          </button>
           <Link to="/admin/editor" className={styles.primaryButton}>
             写新文章
           </Link>

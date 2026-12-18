@@ -6,7 +6,7 @@ export interface LoginPayload {
   password: string
 }
 
-/** 登录：Mock 演示账号见 src/features/editor/README.md；成功后会写入本地会话凭证 */
+/** Mock 登录保存演示令牌；真实登录由同源 API 设置会话 Cookie。 */
 export async function login(payload: LoginPayload): Promise<ApiResponse<User>> {
   const data = await request<User>('POST', '/auth/login', {
     body: payload,
