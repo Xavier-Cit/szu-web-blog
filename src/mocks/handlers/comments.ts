@@ -32,8 +32,10 @@ export const commentRoutes: MockRoute[] = defineRoutes('/comments', [
       const db = getDb()
       const articleId = str(ctx.query.get('articleId'))
       if (!articleId) throw validation('缺少文章 id')
-      if (!db.articles.some((article) => article.id === articleId)) {
-        throw notFound('文章不存在')
+      if (
+        !db.articles.some((article) => article.id === articleId && article.status === 'published')
+      ) {
+        throw notFound('文章不存在或未发布')
       }
       const list = db.comments.filter((comment) => comment.articleId === articleId)
       return ok(buildTree(list, null))

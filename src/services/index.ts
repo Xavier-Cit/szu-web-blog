@@ -1,5 +1,5 @@
 // 请求层与 Mock API 统一出口，业务代码从 '../../../services' 导入。
-export { ApiError, getErrorMessage } from './http'
+export { ApiError, getErrorMessage, USE_MOCK } from './http'
 export {
   getArticleList,
   getArticleById,
@@ -23,7 +23,8 @@ export {
   deleteTag,
 } from './taxonomy'
 export type { CategoryInput, TagInput } from './taxonomy'
-export { listComments, createComment, toggleLike, toggleFavorite } from './comments'
+export { listComments, createComment, getLikeState, toggleLike } from './comments'
+export { listFavorites, getFavoriteState, setFavorite } from './favorites'
 export type { CreateCommentPayload } from './comments'
 export { login, logout, getCurrentUser } from './auth'
 export type { LoginPayload } from './auth'

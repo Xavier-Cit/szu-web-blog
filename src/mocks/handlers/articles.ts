@@ -1,4 +1,10 @@
-import type { Article, ArticleStatus, ArticleSummary, PaginatedResult } from '../../types'
+import type {
+  Article,
+  ArticleStatus,
+  ArticleSummary,
+  LikeState,
+  PaginatedResult,
+} from '../../types'
 import { getDb, persist } from '../db'
 import {
   defineRoutes,
@@ -68,6 +74,12 @@ function sortTime(article: Article): string {
 function findArticle(db: DbShape, id: string): Article {
   const article = db.articles.find((item) => item.id === id)
   if (!article) throw notFound('文章不存在')
+  return article
+}
+
+function findPublishedArticle(db: DbShape, id: string): Article {
+  const article = findArticle(db, id)
+  if (article.status !== 'published') throw notFound('文章不存在或未发布')
   return article
 }
 
@@ -276,13 +288,25 @@ export const articleRoutes: MockRoute[] = defineRoutes('/articles', [
     },
   ],
 
-  // ───────────── 点赞 / 收藏（访客可操作，按当前浏览器记录切换状态） ─────────────
+  // ───────────── 点赞（访客可操作，按当前浏览器记录切换状态） ─────────────
+  [
+    'GET',
+    '/:id/like',
+    (ctx: MockContext) => {
+      const db = getDb()
+      const article = findPublishedArticle(db, ctx.params.id)
+      return ok<LikeState>({
+        liked: db.likedArticleIds.includes(article.id),
+        likeCount: article.likeCount,
+      })
+    },
+  ],
   [
     'POST',
     '/:id/like',
     (ctx: MockContext) => {
       const db = getDb()
-      const article = findArticle(db, ctx.params.id)
+      const article = findPublishedArticle(db, ctx.params.id)
       const index = db.likedArticleIds.indexOf(article.id)
       if (index >= 0) {
         db.likedArticleIds.splice(index, 1)
@@ -290,24 +314,6 @@ export const articleRoutes: MockRoute[] = defineRoutes('/articles', [
       } else {
         db.likedArticleIds.push(article.id)
         article.likeCount += 1
-      }
-      persist()
-      return ok(cloneArticle(article))
-    },
-  ],
-  [
-    'POST',
-    '/:id/favorite',
-    (ctx: MockContext) => {
-      const db = getDb()
-      const article = findArticle(db, ctx.params.id)
-      const index = db.favoriteArticleIds.indexOf(article.id)
-      if (index >= 0) {
-        db.favoriteArticleIds.splice(index, 1)
-        article.favoriteCount = Math.max(0, article.favoriteCount - 1)
-      } else {
-        db.favoriteArticleIds.push(article.id)
-        article.favoriteCount += 1
       }
       persist()
       return ok(cloneArticle(article))
@@ -340,7 +346,7 @@ export const articleRoutes: MockRoute[] = defineRoutes('/articles', [
       db.articles = db.articles.filter((item) => item.id !== article.id)
       db.comments = db.comments.filter((comment) => comment.articleId !== article.id)
       db.likedArticleIds = db.likedArticleIds.filter((id) => id !== article.id)
-      db.favoriteArticleIds = db.favoriteArticleIds.filter((id) => id !== article.id)
+      db.favorites = db.favorites.filter((favorite) => favorite.articleId !== article.id)
       persist()
       return ok(null)
     },

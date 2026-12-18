@@ -1,5 +1,4 @@
 import type { ApiResponse } from '../types'
-import { mockTransport } from '../mocks'
 import { getToken } from './token'
 
 /** 请求异常：页面通过 error.message 展示提示，通过 code / status 区分业务错误 */
@@ -15,7 +14,7 @@ export class ApiError extends Error {
 }
 
 const API_BASE = (import.meta.env.VITE_API_BASE || '/api').replace(/\/+$/, '')
-const USE_MOCK: boolean = import.meta.env.VITE_USE_MOCK !== 'false'
+export const USE_MOCK: boolean = import.meta.env.VITE_USE_MOCK !== 'false'
 const TIMEOUT = Number(import.meta.env.VITE_API_TIMEOUT) || 10000
 
 export type QueryValue = string | number | boolean | null | undefined
@@ -25,7 +24,7 @@ export interface RequestOptions {
   params?: Record<string, QueryValue>
   /** JSON 请求体 */
   body?: unknown
-  /** 为 true 时不携带登录凭证（登录接口使用） */
+  /** Mock 登录接口使用，为 true 时不传入已有的 Mock 令牌 */
   noAuth?: boolean
 }
 
@@ -52,12 +51,13 @@ export async function request<T>(
   const { params, body, noAuth = false } = options
   const normalizedPath = path.startsWith('/') ? path : `/${path}`
   const url = `${API_BASE}${normalizedPath}${buildQuery(params)}`
-  const token = noAuth ? null : getToken()
 
   let status: number
   let payload: ApiResponse<T>
 
   if (USE_MOCK) {
+    const token = noAuth ? null : getToken()
+    const { mockTransport } = await import('../mocks')
     const result = await mockTransport(method, url, body, token)
     status = result.status
     payload = result.body as ApiResponse<T>
@@ -67,11 +67,11 @@ export async function request<T>(
     try {
       const headers: Record<string, string> = { Accept: 'application/json' }
       if (body !== undefined) headers['Content-Type'] = 'application/json'
-      if (token) headers.Authorization = `Bearer ${token}`
 
       const response = await fetch(url, {
         method,
         headers,
+        credentials: 'same-origin',
         body: body !== undefined ? JSON.stringify(body) : undefined,
         signal: controller.signal,
       })

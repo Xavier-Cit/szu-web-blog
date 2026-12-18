@@ -14,6 +14,7 @@ import ArchivesPage from '../features/discovery/pages/ArchivesPage'
 import SearchPage from '../features/discovery/pages/SearchPage'
 import AdminTaxonomyPage from '../features/discovery/pages/AdminTaxonomyPage'
 import AboutPage from '../features/interaction/pages/AboutPage'
+import FavoritesPage from '../features/interaction/pages/FavoritesPage'
 
 export function AppRouter() {
   return (
@@ -27,6 +28,7 @@ export function AppRouter() {
           <Route path="archives" element={<ArchivesPage />} />
           <Route path="search" element={<SearchPage />} />
           <Route path="about" element={<AboutPage />} />
+          <Route path="favorites" element={<FavoritesPage />} />
           <Route path="login" element={<LoginPage />} />
         </Route>
 

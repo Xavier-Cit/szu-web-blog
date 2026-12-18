@@ -5,9 +5,14 @@ const DB_KEY = 'szu-web-blog:mock-db:v1'
 
 let cache: DbShape | null = null
 
-function isDbShape(value: unknown): value is DbShape {
+type StoredDb = Omit<DbShape, 'favorites'> &
+  Partial<Pick<DbShape, 'favorites'>> & {
+    favoriteArticleIds?: unknown
+  }
+
+function isStoredDb(value: unknown): value is StoredDb {
   if (typeof value !== 'object' || value === null) return false
-  const candidate = value as Partial<DbShape>
+  const candidate = value as Partial<StoredDb>
   return (
     candidate.version === 1 &&
     Array.isArray(candidate.users) &&
@@ -18,7 +23,8 @@ function isDbShape(value: unknown): value is DbShape {
     typeof candidate.sessions === 'object' &&
     candidate.sessions !== null &&
     Array.isArray(candidate.likedArticleIds) &&
-    Array.isArray(candidate.favoriteArticleIds)
+    (Array.isArray(candidate.favorites) ||
+      (candidate.favorites === undefined && Array.isArray(candidate.favoriteArticleIds)))
   )
 }
 
@@ -27,7 +33,17 @@ function readStored(): DbShape | null {
     const raw = window.localStorage.getItem(DB_KEY)
     if (!raw) return null
     const parsed: unknown = JSON.parse(raw)
-    return isDbShape(parsed) ? parsed : null
+    if (!isStoredDb(parsed)) return null
+
+    const { favoriteArticleIds: _legacyFavorites, favorites, ...db } = parsed
+    if (favorites) return { ...db, favorites }
+
+    // 旧收藏属于浏览器，无法分配给某个账号。保留文章、会话与其他互动数据。
+    return {
+      ...db,
+      articles: db.articles.map((article) => ({ ...article, favoriteCount: 0 })),
+      favorites: [],
+    }
   } catch (error) {
     console.warn('[mock] 读取本地数据失败，将重新生成种子数据', error)
     return null

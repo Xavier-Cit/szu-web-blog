@@ -36,7 +36,8 @@
 }
 
 .navLink,
-.active {
+.active,
+.logout {
   display: inline-block;
   font-size: 0.9375rem;
   padding: var(--space-xs) var(--space-sm);
@@ -57,6 +58,42 @@
   color: var(--color-primary);
   font-weight: 600;
   background: var(--color-surface-alt);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.username {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  overflow-wrap: anywhere;
+}
+
+.accountDivider {
+  flex: 0 0 1px;
+  height: var(--space-md);
+  background: var(--color-border);
+}
+
+.logout {
+  border: none;
+  background: transparent;
+  color: var(--color-danger);
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.logout:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+}
+
+.logout:disabled {
+  cursor: wait;
 }
 
 .main {
@@ -92,11 +129,4 @@
   .container {
     padding: var(--space-lg) var(--space-sm);
   }
-}
-.logout {
-  color: var(--color-danger);
-  background: none;
-  border: none;
-  font: inherit;
-  cursor: pointer;
 }

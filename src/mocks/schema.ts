@@ -25,7 +25,8 @@ export interface DbShape {
   comments: Comment[]
   /** token → userId 的会话表 */
   sessions: Record<string, string>
-  /** 当前浏览器点赞 / 收藏过的文章 id（用于切换状态） */
+  /** 当前浏览器点赞过的文章 id */
   likedArticleIds: string[]
-  favoriteArticleIds: string[]
+  /** 当前浏览器中按账号保存的收藏 */
+  favorites: { userId: string; articleId: string }[]
 }

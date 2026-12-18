@@ -1,11 +1,12 @@
-import { useCallback, useEffect, lazy, Suspense } from 'react'
+import { useCallback, useEffect, useState, lazy, Suspense } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ApiError, getArticleById } from '../../../services'
-import { useReading } from '../../../store/readingStore'
+import { useReading } from '../../../store/useReading'
 import Empty from '../../../components/Empty'
 import ErrorState from '../../../components/ErrorState'
 import Skeleton from '../../../components/Skeleton'
 import { useAsyncResource } from '../../discovery/store/useAsyncResource'
+import ArticleInteractions from '../../interaction/components/ArticleInteractions'
 import styles from './Reading.module.css'
 
 const ArticleBody = lazy(() => import('./ArticleBody'))
@@ -23,6 +24,7 @@ export default function ArticleDetailPage() {
 
 function Detail({ id }: { id: string }) {
   const { setActiveArticleId } = useReading()
+  const [commentCount, setCommentCount] = useState<number | null>(null)
   const load = useCallback(async () => {
     try {
       const { data } = await getArticleById(id)
@@ -53,12 +55,13 @@ function Detail({ id }: { id: string }) {
       <div className={styles.meta}>
         <time dateTime={date}>{date.slice(0, 10)}</time>
         <span>
-          {article.viewCount} 次浏览 {article.commentCount} 条评论
+          {article.viewCount} 次浏览 {commentCount ?? article.commentCount} 条评论
         </span>
       </div>
       <Suspense fallback={<Skeleton rows={5} />}>
         <ArticleBody content={article.content} />
       </Suspense>
+      <ArticleInteractions article={article} onCommentCountChange={setCommentCount} />
     </article>
   )
 }

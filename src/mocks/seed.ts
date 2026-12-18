@@ -536,6 +536,6 @@ export function createSeed(): DbShape {
     comments: buildComments(),
     sessions: {},
     likedArticleIds: [],
-    favoriteArticleIds: [],
+    favorites: [],
   }
 }

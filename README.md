@@ -2,20 +2,24 @@
 
 这是深圳大学《Web 编程》课程的期末项目。我们四人使用 React 19、TypeScript 和 Vite 6 开发一个个人博客。
 
-A 已完成前后台布局、路由、首页分页列表、Markdown 阅读页和目录。B 的创作后台、Mock API 和请求层，以及 C 的分类、标签、归档、搜索和后台分类标签管理均已合入 `main`。项目默认使用模拟数据和 `localStorage`，无需单独启动后端。
+首页提供文章分页列表，文章详情支持 Markdown 阅读和目录。创作后台包含登录、编辑和发布管理，前台可按分类、标签和归档浏览，也可搜索文章。
+
+本地默认使用 Mock API 和 `localStorage`。公开主页在 `/about`，从这里可进入已发布文章，体验评论、回复、访客点赞，以及登录后收藏。登录后可从导航进入「我的收藏」（`/favorites`）查看文章和取消收藏。`/admin` 提供作者后台。真实跨设备收藏需要接入共享会话和文章数据库。
 
 登录演示账号：`author / 123456`（作者，可进后台）、`guest / 123456`（访客）。详见 [`src/features/editor/README.md`](src/features/editor/README.md)。
 
 ## 本地运行
 
-安装 Node.js 20 或更高版本，在项目根目录执行以下命令。
+使用 Node.js 24，或 Node.js 22.13 及以上的 22.x 版本，在项目根目录执行以下命令。
 
 ```bash
 npm ci
 npm run dev
 ```
 
-打开终端显示的地址，从 `/` 查看前台，从 `/admin` 进入后台。运行 `npm run build` 生成生产版本，再用 `npm run preview` 预览。
+打开终端显示的地址，从 `/about` 或 `/articles/article-001` 进入互动演示。运行 `npm run build` 生成生产版本，再用 `npm run preview` 预览。
+
+运行 `npm test` 执行单元、组件和 SQLite 集成测试，运行 `npm run test:e2e` 验证生产构建下的浏览器流程。首次运行浏览器测试需要安装 Chromium，详见[测试说明](tests/README.md)与[部署说明](docs/deployment.md)。
 
 ## 团队分工
 
