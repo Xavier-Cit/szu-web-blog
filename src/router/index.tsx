@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import PublicLayout from '../layouts/PublicLayout'
 import AdminLayout from '../layouts/AdminLayout'
 import NotFoundPage from '../layouts/NotFoundPage'
@@ -17,8 +17,9 @@ import AboutPage from '../features/interaction/pages/AboutPage'
 import FavoritesPage from '../features/interaction/pages/FavoritesPage'
 
 export function AppRouter() {
+  const Router = import.meta.env.MODE === 'pages' ? HashRouter : BrowserRouter
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
@@ -49,6 +50,6 @@ export function AppRouter() {
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   )
 }
