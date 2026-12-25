@@ -188,7 +188,11 @@ export default function AdminTaxonomyPage() {
             <tr>
               <th scope="col">名称</th>
               <th scope="col">slug</th>
-              {isCategory ? <th scope="col" className={styles.descriptionCell}>简介</th> : null}
+              {isCategory ? (
+                <th scope="col" className={styles.descriptionCell}>
+                  简介
+                </th>
+              ) : null}
               <th scope="col" className={styles.numeric}>
                 文章数
               </th>
@@ -211,11 +215,7 @@ export default function AdminTaxonomyPage() {
                 ) : null}
                 <td className={styles.numeric}>{row.articleCount}</td>
                 <td className={styles.actions}>
-                  <button
-                    type="button"
-                    className={styles.textButton}
-                    onClick={() => openEdit(row)}
-                  >
+                  <button type="button" className={styles.textButton} onClick={() => openEdit(row)}>
                     编辑
                   </button>
                   <button
@@ -372,9 +372,7 @@ export default function AdminTaxonomyPage() {
           </>
         }
       >
-        <p>
-          确定要删除「{deleteTarget?.name}」吗？这个操作不可撤销。
-        </p>
+        <p>确定要删除「{deleteTarget?.name}」吗？这个操作不可撤销。</p>
         {deleteError ? (
           <p className={styles.formError} role="alert">
             {deleteError}

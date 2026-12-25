@@ -43,7 +43,9 @@ export default function ArchivesPage() {
     }
 
     if (groups.length === 0) {
-      return <Empty title="还没有可归档的文章" description="发布第一篇之后，这里会按年月自动整理。" />
+      return (
+        <Empty title="还没有可归档的文章" description="发布第一篇之后，这里会按年月自动整理。" />
+      )
     }
 
     return (

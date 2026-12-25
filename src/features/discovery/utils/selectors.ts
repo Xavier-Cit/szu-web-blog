@@ -34,9 +34,7 @@ export function sortArticles(articles: ArticleSummary[], sort: ArticleSort): Art
     return sorted.sort((a, b) => b.viewCount - a.viewCount)
   }
   const direction = sort === 'oldest' ? 1 : -1
-  return sorted.sort(
-    (a, b) => direction * getArticleDate(a).localeCompare(getArticleDate(b)),
-  )
+  return sorted.sort((a, b) => direction * getArticleDate(a).localeCompare(getArticleDate(b)))
 }
 
 export function filterArticles(

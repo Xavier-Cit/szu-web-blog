@@ -9,9 +9,8 @@ const initialArticleListState: AsyncState<ArticleSummary[]> = {
 }
 
 export function ReadingProvider({ children }: { children: ReactNode }) {
-  const [articleListState, setArticleListState] = useState<AsyncState<ArticleSummary[]>>(
-    initialArticleListState,
-  )
+  const [articleListState, setArticleListState] =
+    useState<AsyncState<ArticleSummary[]>>(initialArticleListState)
   const [activeArticleId, setActiveArticleIdState] = useState<string | null>(null)
 
   const setActiveArticleId = useCallback((id: string | null) => {
