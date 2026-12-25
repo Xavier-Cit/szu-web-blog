@@ -27,7 +27,14 @@ export default function Empty({
         <rect x="10" y="16" width="44" height="34" rx="5" fill="var(--color-surface-alt)" />
         <rect x="18" y="26" width="24" height="3.5" rx="1.75" fill="var(--color-border-strong)" />
         <rect x="18" y="35" width="16" height="3.5" rx="1.75" fill="var(--color-border-strong)" />
-        <circle cx="44" cy="42" r="7" fill="var(--color-surface)" stroke="var(--color-border-strong)" strokeWidth="2" />
+        <circle
+          cx="44"
+          cy="42"
+          r="7"
+          fill="var(--color-surface)"
+          stroke="var(--color-border-strong)"
+          strokeWidth="2"
+        />
       </svg>
       <p className={styles.title}>{title}</p>
       {description ? <p className={styles.description}>{description}</p> : null}

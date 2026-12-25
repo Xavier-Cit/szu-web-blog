@@ -31,9 +31,13 @@ export default function PlaceholderPage({
       <h1>{title}</h1>
       <dl className="placeholder-card__meta">
         <dt>当前路由</dt>
-        <dd><code>{path}</code></dd>
+        <dd>
+          <code>{path}</code>
+        </dd>
         <dt>负责成员</dt>
-        <dd>成员 {member}（{memberLabels[member]}）</dd>
+        <dd>
+          成员 {member}（{memberLabels[member]}）
+        </dd>
         <dt>规划职责</dt>
         <dd>{responsibilities}</dd>
       </dl>

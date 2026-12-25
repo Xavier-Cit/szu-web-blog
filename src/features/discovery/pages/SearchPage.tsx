@@ -3,12 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import ArticleList from '../components/ArticleList'
 import PageHeader from '../components/PageHeader'
 import { useDiscovery } from '../store/useDiscovery'
-import {
-  filterArticles,
-  indexById,
-  sortArticles,
-  type ArticleSort,
-} from '../utils/selectors'
+import { filterArticles, indexById, sortArticles, type ArticleSort } from '../utils/selectors'
 import styles from './SearchPage.module.css'
 
 /** 输入后多久写入 URL：太短会频繁触发，太长手感迟钝 */
@@ -24,10 +19,7 @@ export default function SearchPage() {
 
   // 用 useMemo 固定引用：下面多个 useMemo 以它为依赖，直接写 `?? []` 会导致每次渲染都重算
   const articles = useMemo(() => articlesState.data ?? [], [articlesState.data])
-  const categoryMap = useMemo(
-    () => indexById(categoriesState.data ?? []),
-    [categoriesState.data],
-  )
+  const categoryMap = useMemo(() => indexById(categoriesState.data ?? []), [categoriesState.data])
   const tagMap = useMemo(() => indexById(tagsState.data ?? []), [tagsState.data])
 
   // 地址栏变化（前进 / 后退、别人分享的链接）时回填输入框

@@ -101,7 +101,9 @@ export default function TagsPage() {
           categoryMap={categoryMap}
           tagMap={tagMap}
           emptyTitle={activeTag ? '这个标签下还没有文章' : '还没有文章'}
-          emptyDescription={activeTag ? '换个标签试试，或者先取消当前筛选。' : '等博主发布第一篇吧。'}
+          emptyDescription={
+            activeTag ? '换个标签试试，或者先取消当前筛选。' : '等博主发布第一篇吧。'
+          }
           emptyAction={
             activeTag ? (
               <button type="button" className={styles.resetButton} onClick={handleReset}>

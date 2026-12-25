@@ -8,7 +8,9 @@ export default function NotFoundPage() {
         <p className={styles.code}>404</p>
         <h1 className={styles.title}>页面不存在或已被移除</h1>
         <p className={styles.hint}>你访问的地址可能有误，或该内容已被删除。</p>
-        <Link to="/" className={styles.homeLink}>返回首页</Link>
+        <Link to="/" className={styles.homeLink}>
+          返回首页
+        </Link>
       </div>
     </div>
   )

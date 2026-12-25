@@ -17,7 +17,9 @@ export default function AdminLayout() {
             <span className={styles.dot} aria-hidden="true" />
             创作后台
           </div>
-          <Link to="/" className={styles.backLink}>返回前台</Link>
+          <Link to="/" className={styles.backLink}>
+            返回前台
+          </Link>
         </div>
       </header>
 
